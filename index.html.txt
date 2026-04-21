@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Golf Cart Custom Configurator | Auto Laker</title>
+    <meta name="description" content="Build your custom golf cart online. Choose model, chassis, battery, colors and optional parts. Get an official quote within 24 hours.">
+    <meta name="keywords" content="golf cart configurator, custom golf cart, electric golf cart, golf cart quote">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #eef2f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="al-configurator" class="al-conf-wrapper" style="background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+  
+            <div class="al-conf-header" style="border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                <h3 style="margin:0; font-size: 22px; color: #222;">Build Your Custom Golf Cart & Get Quote</h3>
+                <p style="margin:8px 0 0; color:#666; font-size:14px;">Please fill out the form below and we will reply within 24 hours.</p>
+            </div>
+
+            <form id="quoteForm" action="https://api.web3forms.com/submit" method="POST" style="margin:0; padding:0;">
+                
+                <!-- Web3Forms 配置字段 -->
+                <input type="hidden" name="access_key" value="a98e1d88-c476-40ea-a9ec-57492d5dd820">
+                <input type="hidden" name="subject" value="New Golf Cart Quote Request">
+                <input type="hidden" name="from_name" id="dynamic_from_name" value="">
+                <input type="hidden" name="botcheck" value="">
+                <input type="hidden" name="message" id="summary_message" value="">
+
+                <!-- ========== 车辆配置部分 ========== -->
+                <div style="background:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:20px;">
+                    <h4 style="font-size:17px; margin:0 0 15px 0;">Vehicle Configuration</h4>
+                    
+                    <div style="margin-bottom:18px;">
+                        <label style="display:block; margin-bottom:6px; font-weight:600;">Model Type *</label>
+                        <select name="model" id="model" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                            <option value="">-- Select Model --</option>
+                            <option value="2-Seater Golf Cart">2-Seater Golf Cart</option>
+                            <option value="2 seats + cargo box">2 seats + cargo box</option>
+                            <option value="4 seats + cargo box">4 seats + cargo box</option>
+                            <option value="4-Seater Golf Cart (All forward)">4-Seater (All forward)</option>
+                            <option value="4-Seater Golf Cart (2 forward + 2 rear)">4-Seater (2 forward + 2 rear)</option>
+                            <option value="6-Seater Golf Cart (All forward)">6-Seater (All forward)</option>
+                            <option value="6-Seater Golf Cart (4 forward + 2 rear)">6-Seater (4 forward + 2 rear)</option>
+                            <option value="8-Seater Golf Cart (All forward)">8-Seater (All forward)</option>
+                            <option value="8-Seater Golf Cart (6 forward + 2 rear)">8-Seater (6 forward + 2 rear)</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom:18px;">
+                        <label style="display:block; margin-bottom:6px; font-weight:600;">Chassis Type</label>
+                        <select name="chassis" id="chassis" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                            <option value="Low Chassis">Low Chassis</option>
+                            <option value="High Chassis">High Chassis</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom:18px;">
+                        <label style="display:block; margin-bottom:6px; font-weight:600;">Order Quantity</label>
+                        <input type="number" name="quantity" id="quantity" min="1" value="1" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                    </div>
+                    
+                    <div style="margin-bottom:18px;">
+                        <label style="display:block; margin-bottom:6px; font-weight:600;">Application Scene</label>
+                        <input type="text" name="scene" id="scene" placeholder="e.g. Golf course, Resort, Farm..." style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                    </div>
+                </div>
+
+                <!-- ========== 可选配置部分 ========== -->
+                <div style="background:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:20px;">
+                    <h4 style="font-size:17px; margin:0 0 15px 0;">Optional Configurations</h4>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="font-weight:600;">Battery Type:</label><br>
+                        <label style="margin-right:14px;"><input type="radio" name="battery" id="battery_lead" value="Lead-Acid Battery"> Lead-Acid</label>
+                        <label><input type="radio" name="battery" id="battery_lithium" value="Lithium Battery"> Lithium</label>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="font-weight:600;">Dashboard:</label><br>
+                        <label style="margin-right:14px;"><input type="radio" name="dashboard" id="dashboard_small" value="Small circular dashboard"> Small circular</label>
+                        <label><input type="radio" name="dashboard" id="dashboard_10inch" value="10.1-inch dashboard"> 10.1-inch</label>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="font-weight:600;">Additional Parts (Check all you need):</label><br>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="One-click start"> One-click start</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Rearview Camera"> Rearview Camera</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Reversing Image"> Reversing Image</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Wireless Charging"> Wireless Charging</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Front Storage Basket"> Front Storage Basket</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Fast Charger"> Fast Charger</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="LED Light Belts"> LED Light Belts</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Soundbar MT4200"> Soundbar MT4200</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Solar Panel"> Solar Panel</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Hunting Cart Spotlight"> Hunting Cart Spotlight</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Ice Box"> Ice Box</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Sand Bottle"> Sand Bottle</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Sand Rake"> Sand Rake</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Ball Washer Assembly"> Ball Washer Assembly</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Seat Logo"> Seat Logo</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Dust Cover"> Dust Cover</label>
+                            <label style="display:inline-block; margin-right:12px; margin-bottom:6px;"><input type="checkbox" name="additional_parts" value="Rain Cover"> Rain Cover</label>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px; font-weight:600;">Other Parts (Please specify):</label>
+                        <input type="text" name="other_parts" id="other_parts" placeholder="e.g. Custom wheels, Lifted suspension, Extra battery..." style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                        <p style="font-size:12px; color:#666; margin:4px 0 0 0;">List any other parts you need that are not mentioned above</p>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="font-weight:600;">Body Color:</label><br>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Grey"> Grey</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="White"> White</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Yellow"> Yellow</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Green"> Green</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Purple"> Purple</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Black"> Black</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Blue"> Blue</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="body_color" value="Red"> Red</label>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="font-weight:600;">Seat Color:</label><br>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="seat_color" value="Black"> Black</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="seat_color" value="Red"> Red</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="seat_color" value="Brown"> Brown</label>
+                            <label style="display:inline-block; margin-right:10px; margin-bottom:6px;"><input type="checkbox" name="seat_color" value="Grey"> Grey</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== 联系方式部分 ========== -->
+                <div style="background:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:20px;">
+                    <h4 style="font-size:17px; margin:0 0 15px 0;">Your Contact Information</h4>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px;">Your Full Name *</label>
+                        <input type="text" name="customer_name" id="customer_name" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px;">Email *</label>
+                        <input type="email" name="email" id="email" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                        <p style="font-size:12px; color:#666; margin:4px 0 0 0;">Email or WhatsApp/Phone at least one</p>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px;">WhatsApp / Phone *</label>
+                        <input type="text" name="phone" id="phone" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                        <p style="font-size:12px; color:#666; margin:4px 0 0 0;">Email or WhatsApp/Phone at least one</p>
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px;">Company Name (Optional)</label>
+                        <input type="text" name="company" id="company" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                    </div>
+                    
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px;">Customer Type (Optional)</label>
+                        <select name="customer_type" id="customer_type" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:15px;">
+                            <option value="">-- Select --</option>
+                            <option value="End-user">End-user</option>
+                            <option value="Distributor">Distributor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin-top:30px;">
+                    <button type="submit" style="background:#005ce6; color:#fff; padding:14px 40px; border-radius:8px; border:none; font-size:18px; font-weight:600; cursor:pointer; transition: background 0.2s;">Get My Official Quote</button>
+                </div>
+                
+                <div style="background: #e8f4fd; padding: 15px; border-radius: 10px; margin-top: 25px; text-align: center; border: 1px solid #cce5ff;">
+                    <p style="margin: 0 0 5px 0; font-size: 15px; font-weight: bold; color: #005ce6;">Penny - Your Sales Manager</p>
+                    <p style="margin: 5px 0; font-size: 14px; color: #333;">Tel/WhatsApp: +86 18756638440</p>
+                    <p style="margin: 5px 0; font-size: 14px; color: #333;">Email: vehicle@autolaker.com</p>
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var form = document.getElementById('quoteForm');
+        if (!form) return;
+        
+        var submitted = false;
+        
+        function generateSummary() {
+            var name = document.getElementById('customer_name') ? document.getElementById('customer_name').value : 'Not provided';
+            var email = document.getElementById('email') ? document.getElementById('email').value : 'Not provided';
+            var phone = document.getElementById('phone') ? document.getElementById('phone').value : 'Not provided';
+            var company = document.getElementById('company') ? document.getElementById('company').value : '';
+            var customerType = document.getElementById('customer_type') ? document.getElementById('customer_type').value : '';
+            
+            var model = document.getElementById('model') ? document.getElementById('model').value : 'Not selected';
+            var chassis = document.getElementById('chassis') ? document.getElementById('chassis').value : 'Not selected';
+            var quantity = document.getElementById('quantity') ? document.getElementById('quantity').value : '1';
+            var scene = document.getElementById('scene') ? document.getElementById('scene').value : '';
+            
+            var battery = '';
+            if (document.getElementById('battery_lead') && document.getElementById('battery_lead').checked) battery = 'Lead-Acid Battery';
+            if (document.getElementById('battery_lithium') && document.getElementById('battery_lithium').checked) battery = 'Lithium Battery';
+            if (!battery) battery = 'Not selected';
+            
+            var dashboard = '';
+            if (document.getElementById('dashboard_small') && document.getElementById('dashboard_small').checked) dashboard = 'Small circular dashboard';
+            if (document.getElementById('dashboard_10inch') && document.getElementById('dashboard_10inch').checked) dashboard = '10.1-inch dashboard';
+            if (!dashboard) dashboard = 'Not selected';
+            
+            var additionalParts = [];
+            var allCheckboxes = document.querySelectorAll('input[name="additional_parts"]:checked');
+            for (var i = 0; i < allCheckboxes.length; i++) {
+                additionalParts.push(allCheckboxes[i].value);
+            }
+            var additionalPartsText = additionalParts.length > 0 ? additionalParts.join(', ') : 'None';
+            
+            var otherParts = document.getElementById('other_parts') ? document.getElementById('other_parts').value : '';
+            if (otherParts === '') otherParts = 'None';
+            
+            var bodyColors = [];
+            var bodyColorChecks = document.querySelectorAll('input[name="body_color"]:checked');
+            for (var i = 0; i < bodyColorChecks.length; i++) {
+                bodyColors.push(bodyColorChecks[i].value);
+            }
+            var bodyColorsText = bodyColors.length > 0 ? bodyColors.join(', ') : 'Not selected';
+            
+            var seatColors = [];
+            var seatColorChecks = document.querySelectorAll('input[name="seat_color"]:checked');
+            for (var i = 0; i < seatColorChecks.length; i++) {
+                seatColors.push(seatColorChecks[i].value);
+            }
+            var seatColorsText = seatColors.length > 0 ? seatColors.join(', ') : 'Not selected';
+            
+            var summary = '========================================\n';
+            summary += 'NEW GOLF CART QUOTE REQUEST\n';
+            summary += '========================================\n\n';
+            
+            summary += '--- CUSTOMER INFORMATION ---\n';
+            summary += 'Customer Name: ' + name + '\n';
+            summary += 'Email: ' + email + '\n';
+            summary += 'WhatsApp/Phone: ' + phone + '\n';
+            if (company && company !== '') summary += 'Company: ' + company + '\n';
+            if (customerType && customerType !== '') summary += 'Customer Type: ' + customerType + '\n';
+            summary += '\n';
+            
+            summary += '--- VEHICLE CONFIGURATION ---\n';
+            summary += 'Model: ' + model + '\n';
+            summary += 'Chassis: ' + chassis + '\n';
+            summary += 'Quantity: ' + quantity + '\n';
+            if (scene && scene !== '') summary += 'Application Scene: ' + scene + '\n';
+            summary += '\n';
+            
+            summary += '--- OPTIONAL CONFIGURATIONS ---\n';
+            summary += 'Battery Type: ' + battery + '\n';
+            summary += 'Dashboard: ' + dashboard + '\n';
+            summary += 'Additional Parts: ' + additionalPartsText + '\n';
+            summary += 'Other Parts: ' + otherParts + '\n';
+            summary += 'Body Color(s): ' + bodyColorsText + '\n';
+            summary += 'Seat Color(s): ' + seatColorsText + '\n';
+            summary += '\n';
+            
+            summary += '--- REQUEST DETAILS ---\n';
+            summary += 'This quote request was submitted via the online configurator.\n';
+            summary += 'Please review the configuration above and provide an official quote.\n';
+            summary += '========================================\n';
+            
+            return summary;
+        }
+        
+        form.addEventListener('submit', function(e) {
+            if (submitted) {
+                e.preventDefault();
+                return false;
+            }
+            
+            var name = document.getElementById('customer_name') ? document.getElementById('customer_name').value : '';
+            var email = document.getElementById('email') ? document.getElementById('email').value : '';
+            var phone = document.getElementById('phone') ? document.getElementById('phone').value : '';
+            var model = document.getElementById('model') ? document.getElementById('model').value : '';
+            
+            if (!model) {
+                alert('Please select a model.');
+                e.preventDefault();
+                return false;
+            }
+            
+            if (!name) {
+                alert('Please enter your full name.');
+                e.preventDefault();
+                return false;
+            }
+            
+            if (!email && !phone) {
+                alert('Please provide your contact information: Email or WhatsApp/Phone.');
+                e.preventDefault();
+                return false;
+            }
+            
+            e.preventDefault();
+            submitted = true;
+            
+            var summary = generateSummary();
+            
+            var fromNameField = document.getElementById('dynamic_from_name');
+            if (fromNameField) {
+                fromNameField.value = name;
+            }
+            
+            var messageField = document.getElementById('summary_message');
+            if (messageField) {
+                messageField.value = summary;
+            }
+            
+            alert('Thank you! Your request has been sent. We will contact you within 24 hours.');
+            
+            var formData = new FormData(form);
+            
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(result) {
+                setTimeout(function() {
+                    window.location.href = 'https://www.autolaker.com/';
+                }, 3000);
+            })
+            .catch(function(error) {
+                setTimeout(function() {
+                    window.location.href = 'https://www.autolaker.com/';
+                }, 3000);
+            });
+            
+            return false;
+        });
+    })();
+    </script>
+</body>
+</html>
